@@ -28,14 +28,52 @@ Retrieves similar memories by:
 
 ## Setup
 
-1. Install dependencies: `npm install`
-2. Configure environment variables:
-   ```
-   OPENAI_API_KEY=your_openai_key
-   QDRANT_URL=your_qdrant_url
-   QDRANT_API_KEY=your_qdrant_key
-   MCP_PORT=3002
-   ```
-3. Run: `npm run dev`
+### 1. Install Dependencies
+```bash
+npm install
+```
 
-The server runs on HTTP and accepts MCP requests at `/mcp` endpoint.
+### 2. Build the Server
+```bash
+npm run build
+```
+
+### 3. Configure Claude Desktop
+
+Add this to your Claude Desktop configuration file at `~/Library/Application Support/Claude/claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "node",
+      "args": [
+        "/path/to/memory-mcp/build/index.js"
+      ],
+      "env": {
+        "OPENAI_API_KEY": "your_openai_api_key_here",
+        "QDRANT_URL": "http://localhost:6333",
+        "QDRANT_API_KEY": "your_qdrant_api_key_here"
+      }
+    }
+  }
+}
+```
+
+Replace:
+- `/path/to/memory-mcp/build/index.js` with the actual path to your built server
+- `your_openai_api_key_here` with your OpenAI API key
+- Qdrant URL and API key with your Qdrant configuration
+
+### 4. Setup Qdrant Vector Database
+
+You can run Qdrant locally with Docker:
+```bash
+docker run -p 6333:6333 qdrant/qdrant
+```
+
+Or use Qdrant Cloud and update the `QDRANT_URL` and `QDRANT_API_KEY` accordingly.
+
+### 5. Restart Claude Desktop
+
+After configuring, restart Claude Desktop to load the MCP server.
